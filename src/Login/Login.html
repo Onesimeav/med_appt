@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta tags for character set and viewport settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | StayHealthy</title>
+    <!-- Figtree, the font used in the Figma design -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+    <!-- Font Awesome, used for the menu and password icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="../Navbar/Navbar.css"> <!-- Navigation bar styles -->
+    <link rel="stylesheet" href="./Login.css"> <!-- Login form styles -->
+</head>
+<body>
+    <!-- Navigation bar: same markup as Navbar.html -->
+    <nav aria-label="Main">
+        <div class="nav__logo">
+            <a href="/">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="18" fill="#0B5D52"></circle>
+                    <path d="M18 11v14M11 18h14" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+                StayHealthy
+            </a>
+        </div>
+        <button class="nav__icon" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links" onclick="handleClick()">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+        </button>
+        <ul class="nav__links" id="nav-links">
+            <li class="link"><a href="../Landing_Page/LandingPage.html">Home</a></li>
+            <li class="link"><a href="#">Appointments</a></li>
+            <li class="link"><a href="#">Reviews</a></li>
+            <li class="link"><a class="btn1" href="../Sign_Up/Sign_Up.html">Sign Up</a></li>
+            <li class="link"><a class="btn1" href="./Login.html" aria-current="page">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main container for the page content -->
+    <main class="container">
+        <!-- Card holding the login form -->
+        <div class="login-grid">
+            <!-- Title -->
+            <div class="login-text">
+                <h1>Login</h1>
+            </div>
+            <!-- Link to the Sign Up page -->
+            <div class="login-text">
+                Are you a new member? <span><a href="../Sign_Up/Sign_Up.html">Sign Up Here</a></span>
+            </div>
+
+            <!-- Login form -->
+            <div class="login-form">
+                <!-- novalidate turns off the browser's own pop-ups, so our messages show instead -->
+                <form id="login-form" method="post" novalidate>
+                    <!-- Form group for email input -->
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" name="email" id="email" required class="form-control" placeholder="Enter your email" autocomplete="username" aria-describedby="email-error">
+                        <p class="error-text" id="email-error"></p>
+                    </div>
+
+                    <!-- Form group for password input -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-field">
+                            <input type="password" name="password" id="password" required class="form-control" placeholder="Enter your password" autocomplete="current-password" aria-describedby="password-error">
+                            <!-- Shows or hides the password -->
+                            <button type="button" class="password-visibility" id="toggle-password" aria-label="Show password">
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <p class="error-text" id="password-error"></p>
+                    </div>
+
+                    <!-- 'Forgot password' link -->
+                    <div class="login-text forgot-password">
+                        <a href="#">Forgot your password?</a>
+                    </div>
+
+                    <!-- Button group for login and reset buttons -->
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">Login</button>
+                        <button type="reset" class="btn btn-danger">Reset</button>
+                    </div>
+
+                    <p class="form-status" id="form-status" role="status"></p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Open or close the navigation menu on small screens
+        function handleClick() {
+            const navIcon = document.querySelector(".nav__icon i");
+            const isOpen = document.querySelector(".nav__links").classList.toggle("active");
+            navIcon.classList.toggle("fa-times", isOpen);
+            navIcon.classList.toggle("fa-bars", !isOpen);
+            document.querySelector(".nav__icon").setAttribute("aria-expanded", isOpen);
+        }
+
+        const form = document.getElementById("login-form");
+        const formStatus = document.getElementById("form-status");
+        const password = document.getElementById("password");
+        const toggle = document.getElementById("toggle-password");
+
+        // One check per field: each returns an error message, or "" when the value is valid
+        const checks = {
+            email: value => {
+                if (!value.trim()) return "Enter your email";
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? "" : "Enter a full email address, like name@example.com";
+            },
+            password: value => value ? "" : "Enter your password"
+        };
+
+        // Show an error message under a field, or clear it when the message is ""
+        function showError(id, message) {
+            document.getElementById(id + "-error").textContent = message;
+            document.getElementById(id).setAttribute("aria-invalid", message !== "");
+        }
+
+        // Check one field and return true when it is valid
+        function validateField(id) {
+            const message = checks[id](document.getElementById(id).value);
+            showError(id, message);
+            return message === "";
+        }
+
+        function showPassword(visible) {
+            password.type = visible ? "text" : "password";
+            toggle.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+            toggle.querySelector("i").className = visible ? "fa fa-eye-slash" : "fa fa-eye";
+        }
+
+        toggle.addEventListener("click", () => showPassword(password.type === "password"));
+
+        // Once a field shows an error, check it again while the user corrects it
+        for (const id of Object.keys(checks)) {
+            document.getElementById(id).addEventListener("input", event => {
+                formStatus.textContent = "";
+                if (event.target.getAttribute("aria-invalid") === "true") validateField(id);
+            });
+        }
+
+        form.addEventListener("submit", event => {
+            event.preventDefault();
+            formStatus.textContent = "";
+            const invalid = Object.keys(checks).filter(id => !validateField(id));
+            if (invalid.length) {
+                document.getElementById(invalid[0]).focus(); // Go to the first field to correct
+                return;
+            }
+            // TODO: send the email and password to your server here.
+            // If the server refuses them, show the message from the design:
+            // showError("password", "That password doesn't match this email. Try again or reset it.");
+            formStatus.textContent = "Email and password are filled in correctly.";
+        });
+
+        form.addEventListener("reset", () => {
+            for (const id of Object.keys(checks)) {
+                document.getElementById(id + "-error").textContent = "";
+                document.getElementById(id).removeAttribute("aria-invalid");
+            }
+            formStatus.textContent = "";
+            showPassword(false);
+        });
+    </script>
+</body>
+</html>

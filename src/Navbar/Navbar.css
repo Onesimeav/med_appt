@@ -1,0 +1,238 @@
+/**
+ * Styling for the Header Navbar
+ */
+
+/* Colors from the Figma design. Change them here to update the whole bar. */
+:root {
+    --primary: #0B5D52;
+    --primary-dark: #073F38;
+    --tint: #D3E9E3;
+    --text: #12302B;
+    --border: #D5DFDC;
+    --page: #EFF5F3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* The bar is fixed, so the padding keeps page content from hiding behind it */
+body {
+    margin: 0;
+    padding-top: 72px;
+    background-color: var(--page);
+    color: var(--text);
+    font-family: "Figtree", Arial, sans-serif;
+}
+
+/* Styling for the main navigation bar */
+nav {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 72px;
+    padding: 0 1.5rem;
+    background-color: #fff;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Styling for the logo in the navbar */
+.nav__logo a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary-dark);
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Styling for the menu icon: hidden on large screens */
+.nav__icon {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--primary-dark);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Styling for the navigation links */
+.nav__links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    font-size: 1rem;
+    list-style: none;
+}
+
+/* Styling for individual links in the navigation */
+.link a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 1rem;
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Hover effect for individual links in the navigation */
+.link a:hover {
+    background-color: var(--tint);
+    color: var(--primary-dark);
+}
+
+/* Link to the current page: add aria-current="page" to it in the HTML */
+.link a[aria-current="page"] {
+    background-color: var(--primary);
+    color: #fff;
+}
+
+/* Button styles: btn1 for Sign Up and Login, btn2 is a smaller version */
+.link .btn1,
+.btn2 {
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.btn2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0 1rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.link .btn1:hover,
+.btn2:hover {
+    background-color: var(--primary);
+    color: #fff;
+}
+
+/* Styling for the user welcome message, shown after login */
+.welcome-user {
+    position: relative;
+    padding: 0.625rem 1rem;
+    cursor: pointer;
+}
+
+/* Styling for the dropdown menu */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 1;
+    display: none;
+    min-width: 170px;
+    margin: 0;
+    padding: 8px;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(7, 63, 56, 0.18);
+    list-style: none;
+}
+
+/* Display dropdown menu on hover or keyboard focus */
+.welcome-user:hover .dropdown-menu,
+.welcome-user:focus-within .dropdown-menu {
+    display: block;
+}
+
+/* Styling for links in the dropdown menu */
+.dropdown-menu li a {
+    display: block;
+    height: auto;
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Hover effect for links in the dropdown menu */
+.dropdown-menu li a:hover {
+    background-color: var(--tint);
+    color: var(--primary-dark);
+}
+
+/* Visible outline for keyboard users */
+nav a:focus-visible,
+nav button:focus-visible,
+.welcome-user:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Media query for mobile responsiveness */
+@media (max-width: 768px) {
+    .nav__icon {
+        display: block;
+    }
+
+    .nav__links {
+        display: none;
+    }
+
+    .nav__links.active {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 999;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 1rem 1.5rem;
+        border-radius: 0 0 8px 8px;
+        background-color: #fff;
+        box-shadow: 0 8px 12px rgba(7, 63, 56, 0.12);
+        text-align: center;
+        animation: slideDown 0.3s ease-in-out;
+    }
+
+    .dropdown-menu {
+        left: 0;
+    }
+}
+
+/* Keyframes for slide down animation */
+@keyframes slideDown {
+    0% {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* No movement for people who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+    .nav__links.active {
+        animation: none;
+    }
+}

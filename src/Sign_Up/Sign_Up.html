@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | StayHealthy</title>
+    <!-- Figtree, the font used in the Figma design -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+    <!-- Font Awesome, used for the menu and password icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="../Navbar/Navbar.css"> <!-- Navigation bar styles -->
+    <link rel="stylesheet" href="./Sign_Up.css"> <!-- Sign-up form styles -->
+</head>
+<body>
+    <!-- Navigation bar: same markup as Navbar.html -->
+    <nav aria-label="Main">
+        <div class="nav__logo">
+            <a href="/">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="18" fill="#0B5D52"></circle>
+                    <path d="M18 11v14M11 18h14" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+                StayHealthy
+            </a>
+        </div>
+        <button class="nav__icon" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links" onclick="handleClick()">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+        </button>
+        <ul class="nav__links" id="nav-links">
+            <li class="link"><a href="../Landing_Page/LandingPage.html">Home</a></li>
+            <li class="link"><a href="#">Appointments</a></li>
+            <li class="link"><a href="#">Reviews</a></li>
+            <li class="link"><a class="btn1" href="./Sign_Up.html" aria-current="page">Sign Up</a></li>
+            <li class="link"><a class="btn1" href="../Login/Login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <main class="container"> <!-- Main container -->
+        <div class="signup-grid"> <!-- Card holding the sign-up form -->
+            <div class="signup-text"> <!-- Title for the sign-up form -->
+                <h1>Create your account</h1>
+            </div>
+            <div class="signup-text1"> <!-- Text for existing members to log in -->
+                Already a member? <span><a href="../Login/Login.html">Login</a></span>
+            </div>
+
+            <div class="signup-form"> <!-- Form for user sign-up -->
+                <!-- novalidate turns off the browser's own pop-ups, so our messages show instead -->
+                <form id="signup-form" method="post" novalidate>
+
+                    <div class="form-group"> <!-- Form group for user's role -->
+                        <label for="role">Role</label>
+                        <select name="role" id="role" required class="form-control" aria-describedby="role-error">
+                            <option value="">Select your role</option>
+                            <option value="patient">Patient</option>
+                            <option value="doctor">Doctor</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                        <p class="error-text" id="role-error"></p>
+                    </div>
+
+                    <div class="form-group"> <!-- Form group for user's name -->
+                        <label for="name">Name</label>
+                        <input type="text" name="name" id="name" required class="form-control" placeholder="Enter your name" autocomplete="name" aria-describedby="name-error">
+                        <p class="error-text" id="name-error"></p>
+                    </div>
+
+                    <div class="form-group"> <!-- Form group for user's phone number -->
+                        <label for="phone">Phone</label>
+                        <input type="tel" name="phone" id="phone" required class="form-control" placeholder="Enter your phone number" autocomplete="tel" aria-describedby="phone-error">
+                        <p class="error-text" id="phone-error"></p>
+                    </div>
+
+                    <div class="form-group"> <!-- Form group for user's email -->
+                        <label for="email">Email</label>
+                        <input type="email" name="email" id="email" required class="form-control" placeholder="Enter your email" autocomplete="email" aria-describedby="email-error">
+                        <p class="error-text" id="email-error"></p>
+                    </div>
+
+                    <div class="form-group"> <!-- Form group for user's password -->
+                        <label for="password">Password</label>
+                        <div class="password-field">
+                            <input type="password" name="password" id="password" required class="form-control" placeholder="Create a password" autocomplete="new-password" aria-describedby="password-error password-rules">
+                            <!-- Shows or hides the password -->
+                            <button type="button" class="password-visibility" id="toggle-password" aria-label="Show password">
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <p class="error-text" id="password-error"></p>
+                        <!-- Each rule turns green once the password meets it -->
+                        <ul class="password-rules" id="password-rules">
+                            <li id="rule-length">At least 8 characters</li>
+                            <li id="rule-number">One number</li>
+                            <li id="rule-uppercase">One uppercase letter</li>
+                        </ul>
+                    </div>
+
+                    <div class="btn-group"> <!-- Button group for form submission and reset -->
+                        <button type="submit" class="btn btn-primary">Create account</button>
+                        <button type="reset" class="btn btn-danger">Reset</button>
+                    </div>
+
+                    <p class="form-status" id="form-status" role="status"></p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Open or close the navigation menu on small screens
+        function handleClick() {
+            const navIcon = document.querySelector(".nav__icon i");
+            const isOpen = document.querySelector(".nav__links").classList.toggle("active");
+            navIcon.classList.toggle("fa-times", isOpen);
+            navIcon.classList.toggle("fa-bars", !isOpen);
+            document.querySelector(".nav__icon").setAttribute("aria-expanded", isOpen);
+        }
+
+        const form = document.getElementById("signup-form");
+        const formStatus = document.getElementById("form-status");
+        const password = document.getElementById("password");
+        const toggle = document.getElementById("toggle-password");
+
+        // Rules shown under the password field
+        const passwordRules = {
+            "rule-length": value => value.length >= 8,
+            "rule-number": value => /[0-9]/.test(value),
+            "rule-uppercase": value => /[A-Z]/.test(value)
+        };
+
+        // One check per field: each returns an error message, or "" when the value is valid
+        const checks = {
+            role: value => value ? "" : "Select your role",
+            name: value => value.trim() ? "" : "Enter your name",
+            phone: value => {
+                if (!value.trim()) return "Enter your phone number";
+                const digits = value.replace(/[\s().-]/g, "");
+                return /^\+?[0-9]{8,15}$/.test(digits) ? "" : "Enter a phone number with 8 to 15 digits";
+            },
+            email: value => {
+                if (!value.trim()) return "Enter your email";
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? "" : "Enter a full email address, like name@example.com";
+            },
+            password: value => {
+                if (!value) return "Create a password";
+                const valid = Object.values(passwordRules).every(rule => rule(value));
+                return valid ? "" : "Your password must meet all the rules below";
+            }
+        };
+
+        // Show or clear the message of one field, and return true when the field is valid
+        function validateField(id) {
+            const field = document.getElementById(id);
+            const message = checks[id](field.value);
+            document.getElementById(id + "-error").textContent = message;
+            field.setAttribute("aria-invalid", message !== "");
+            return message === "";
+        }
+
+        // Tick the password rules that are met
+        function updateRules() {
+            for (const [id, rule] of Object.entries(passwordRules)) {
+                document.getElementById(id).classList.toggle("met", rule(password.value));
+            }
+        }
+
+        function showPassword(visible) {
+            password.type = visible ? "text" : "password";
+            toggle.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+            toggle.querySelector("i").className = visible ? "fa fa-eye-slash" : "fa fa-eye";
+        }
+
+        toggle.addEventListener("click", () => showPassword(password.type === "password"));
+        password.addEventListener("input", updateRules);
+
+        // Once a field shows an error, check it again while the user corrects it
+        for (const id of Object.keys(checks)) {
+            document.getElementById(id).addEventListener("input", event => {
+                formStatus.textContent = "";
+                if (event.target.getAttribute("aria-invalid") === "true") validateField(id);
+            });
+        }
+
+        form.addEventListener("submit", event => {
+            event.preventDefault();
+            const invalid = Object.keys(checks).filter(id => !validateField(id));
+            if (invalid.length) {
+                formStatus.textContent = "";
+                document.getElementById(invalid[0]).focus(); // Go to the first field to correct
+                return;
+            }
+            // TODO: send the form data to your server here, then redirect the user
+            formStatus.textContent = "All details are valid.";
+        });
+
+        form.addEventListener("reset", () => {
+            // Wait until the browser has emptied the fields
+            setTimeout(() => {
+                for (const id of Object.keys(checks)) {
+                    document.getElementById(id + "-error").textContent = "";
+                    document.getElementById(id).removeAttribute("aria-invalid");
+                }
+                formStatus.textContent = "";
+                showPassword(false);
+                updateRules();
+            });
+        });
+    </script>
+</body>
+</html>
